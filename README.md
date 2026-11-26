@@ -2,10 +2,10 @@
 Xray Lite 项目摘要
 
 一、项目概况
-•官方原版OpenWrt上的 Xray 透明代理插件（VLESS + Reality），带管理页面。纯 JavaScript（luci.js）+ rpcd，运行在官方最新版 OpenWrt 25.12.x
-•	后台：rpcd 插件 /usr/libexec/rpcd/xray-lite，通过 ubus 调用。
-•	权限与菜单：ACL 与 menu 文件，分别为 acl-xray-lite.json 与 menu-xray-lite.json。
-•	前端：/www/luci-static/resources/view/xray-lite/ 下每页一个 JS 文件，共 6 个页面（基本设置、节点、黑白名单、更新、状态、日志），含节点编辑页。
+•官方原版OpenWrt上的 Xray 透明代理插件（VLESS + Reality），带管理页面。纯 JavaScript（luci.js）+ rpcd，运行在官方最新版 OpenWrt 25.12.x  
+•	后台：rpcd 插件 /usr/libexec/rpcd/xray-lite，通过 ubus 调用。  
+•	权限与菜单：ACL 与 menu 文件，分别为 acl-xray-lite.json 与 menu-xray-lite.json。  
+•	前端：/www/luci-static/resources/view/xray-lite/ 下每页一个 JS 文件，共 6 个页面（基本设置、节点、黑白名单、更新、状态、日志），含节点编辑页。  
 
 二、DNS 方案
 •	使用 Xray 自带 DNS 模块（境外DNS经代理出站），写入 JS 版的 gen_config.lua
