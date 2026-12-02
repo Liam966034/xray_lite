@@ -9,7 +9,8 @@ Xray Lite 项目摘要
 •	前端：/www/luci-static/resources/view/xray-lite/ 下每页一个 JS 文件，共 6 个页面（基本设置、节点、黑白名单、更新、状态、日志），含节点编辑页。  
 
 二、DNS 方案  
-•	使用 Xray 自带 DNS 模块（境外DNS经代理出站），写入 JS 版的 gen_config.lua  
+•	使用 Xray 自带 DNS 模块（境外DNS经代理出站），写入 gen_config.lua 
+•	DNS请求数据的走向：客户端 → dnsmasq → Xray 5300 端口 → Xray内置DNS按Geo数据的黑白名单分流
 •	境内：主 223.5.5.5，备 119.29.29.29，直连。  
 •	境外：主 1.1.1.1，备 8.8.8.8，经 proxy 出站。  
 •	Xray DNS 按顺序尝试服务器，备用只在主服务器失败时生效。  
@@ -23,8 +24,7 @@ Xray Lite 项目摘要
 四、功能概述  
 •	运行模式：GFW 列表、绕过大陆 IP、全局模式。  
 •	socks服务器：可与主服务器选择不同节点独立运行。  
-•	QUIC：保持屏蔽（UDP 443），不加开关。  
-•	UDP：由 TPROXY 接管，节点需支持 UDP 转发。  
+•	国内流量（含UDP443）走内核原生direct直连，不进 Xray 转发；没有被国内列表命中的流量进tproxy 6034端口交给 Xray 嗅探，屏蔽UDP 443，Xray 拆包后认出域名，被墙域名走代理，其余直接本地发出去。    
 •	BT：往防火墙加了BT直连规则，并置于最前。  
 •	订阅：仅支持VLESS协议，包括json格式的VLESS节点订阅。推荐优先使用json格式的订阅。  
 •	不加 DNS 下拉菜单，不加 QUIC 开关。  
